@@ -14,6 +14,11 @@ This repository currently contains the foundation for the product:
 - Basic dashboard, sign-in, and registration screens.
 - CI workflow for formatting, linting, type checking, tests, and production build.
 
+## Planning
+
+- [Final product plan](docs/final-product-plan.md)
+- [Environment troubleshooting](docs/environment-troubleshooting.md)
+
 ## Commands
 
 ```bash
