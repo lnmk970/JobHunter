@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "baseUrl": ".",
+    "paths": {
+      "@jobpilot/shared-types": ["packages/shared-types/src"],
+      "@jobpilot/auth": ["packages/auth/src"],
+      "@jobpilot/database": ["packages/database/src"],
+      "@jobpilot/ui": ["packages/ui/src"],
+      "@jobpilot/observability": ["packages/observability/src"],
+      "@jobpilot/validation": ["packages/validation/src"]
+    }
+  }
+}
