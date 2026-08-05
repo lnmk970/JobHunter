@@ -83,16 +83,17 @@ Allow users to register, sign in, and operate inside a secure personal workspace
 
 1. Configure Supabase Auth for email/password and magic-link sign-in.
 2. Create environment variable documentation and local development setup.
-3. Implement registration and sign-in UI with accessible forms.
-4. Create a user profile row after first authentication.
-5. Create a default individual organization for every new user.
-6. Add organization membership records with the user as owner.
-7. Enforce server-side authorization from the authenticated session.
-8. Add route protection for authenticated app pages.
-9. Add admin role separation without exposing admin-only controls to normal users.
-10. Write authorization unit and integration tests.
-11. Add audit logs for registration, sign-in, organization creation, and membership changes.
-12. Add privacy-policy acceptance and AI-processing consent records.
+3. Keep account bootstrap rules documented in [ADR 0002](./decisions/0002-account-bootstrap.md).
+4. Implement registration and sign-in UI with accessible forms.
+5. Create a user profile row after first authentication.
+6. Create a default individual organization for every new user.
+7. Add organization membership records with the user as owner.
+8. Enforce server-side authorization from the authenticated session.
+9. Add route protection for authenticated app pages.
+10. Add admin role separation without exposing admin-only controls to normal users.
+11. Write authorization unit and integration tests.
+12. Add audit logs for registration, sign-in, organization creation, and membership changes.
+13. Add privacy-policy acceptance and AI-processing consent records.
 
 ### Exit criteria
 

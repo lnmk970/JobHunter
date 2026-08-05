@@ -37,3 +37,32 @@ a {
   font-size: 12px;
   font-weight: 700;
 }
+.narrow {
+  max-width: 720px;
+}
+.form {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+.form label {
+  display: grid;
+  gap: 8px;
+  font-weight: 700;
+}
+.form input {
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  font: inherit;
+  padding: 12px 14px;
+}
+.form .checkbox {
+  align-items: center;
+  display: flex;
+  font-weight: 600;
+  gap: 10px;
+}
+.form .checkbox input {
+  height: 18px;
+  width: 18px;
+}
