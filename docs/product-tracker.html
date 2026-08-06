@@ -1,0 +1,290 @@
+<main id="tracker">
+  <h1>JobPilot detailed product tracker</h1>
+  <p id="summary" aria-live="polite"></p>
+  <section class="filters" aria-label="Status filters">
+    <strong>Status:</strong
+    ><button data-status="all" aria-pressed="true">All</button
+    ><button data-status="done" aria-pressed="false">Done</button
+    ><button data-status="in-progress" aria-pressed="false">In progress</button
+    ><button data-status="planned" aria-pressed="false">Planned</button
+    ><button data-status="blocked" aria-pressed="false">Blocked</button>
+  </section>
+  <section class="filters" aria-label="Priority filters">
+    <strong>Priority:</strong
+    ><button data-priority="all" aria-pressed="true">All</button
+    ><button data-priority="P0" aria-pressed="false">P0 critical</button
+    ><button data-priority="P1" aria-pressed="false">P1 high</button
+    ><button data-priority="P2" aria-pressed="false">P2 normal</button>
+  </section>
+  <div id="milestones"></div>
+</main>
+<style>
+  #tracker {
+    font-family: system-ui, sans-serif;
+    margin: 24px auto;
+    max-width: 980px;
+    padding: 20px;
+    color: #172033;
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .filters button {
+    background: #fff;
+    border: 1px solid #a9b7cc;
+    border-radius: 8px;
+    color: #172033;
+    cursor: pointer;
+    padding: 7px 10px;
+  }
+  .filters button[aria-pressed="true"] {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #fff;
+  }
+  .milestone {
+    background: #f8fafc;
+    border-left: 6px solid #94a3b8;
+    margin: 14px 0;
+    padding: 12px 16px;
+  }
+  .milestone.active {
+    background: #fffbeb;
+    border-color: #d97706;
+  }
+  .milestone.done {
+    border-color: #15803d;
+  }
+  .milestone h2 {
+    font-size: 1.05rem;
+    margin: 0 0 8px;
+  }
+  .subtasks {
+    display: grid;
+    gap: 7px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .subtask {
+    background: #fff;
+    border: 1px solid #d7deea;
+    border-radius: 6px;
+    padding: 8px 10px;
+  }
+  .badge {
+    display: inline-block;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-left: 6px;
+    padding: 2px 7px;
+  }
+  .planned {
+    background: #e2e8f0;
+  }
+  .in-progress {
+    background: #fef3c7;
+  }
+  .done {
+    background: #dcfce7;
+  }
+  .blocked {
+    background: #fee2e2;
+  }
+  .priority {
+    background: #dbeafe;
+  }
+  .empty {
+    margin: 20px 0;
+  }
+</style>
+<script>
+  (() => {
+    const m = (id, title, status, items) => ({
+      id,
+      title,
+      status,
+      items: items.map(([id, title, priority, status = "planned"]) => ({
+        id,
+        title,
+        priority,
+        status,
+      })),
+    });
+    const data = [
+      m("JP-000", "Phase 0 — Discovery and validation", "planned", [
+        ["JP-001", "User interviews and niche decision", "P1"],
+        ["JP-002", "Consented evaluation dataset", "P1"],
+        ["JP-003", "Prototype and concierge validation", "P1"],
+        ["JP-004", "Pricing decision", "P2"],
+      ]),
+      m("JP-010", "Phase 1 — Product and architecture foundation", "done", [
+        ["JP-011", "Workspace and packages", "P0", "done"],
+        ["JP-012", "Web shell", "P0", "done"],
+        ["JP-013", "Shared contracts", "P0", "done"],
+        ["JP-014", "CI and documentation baseline", "P1", "done"],
+      ]),
+      m("JP-020", "Phase 2 — Authentication and workspaces", "in-progress", [
+        ["JP-021", "Persist account bootstrap", "P0"],
+        ["JP-022", "Integrate Supabase sessions", "P0"],
+        ["JP-023", "Protect authenticated routes", "P0"],
+        ["JP-024", "Persist consent and audit events", "P1"],
+        ["JP-025", "Authorization integration tests", "P0"],
+      ]),
+      m("JP-030", "Phase 3 — Database and RLS", "in-progress", [
+        [
+          "JP-OPS-001",
+          "Correct formatting and lint verification scripts",
+          "P0",
+        ],
+        ["JP-031", "Select and configure ORM/migration runner", "P0"],
+        ["JP-032", "Configure local database and environment template", "P0"],
+        ["JP-033", "Seed data and cross-user RLS isolation tests", "P0"],
+        ["JP-034", "Backup and restore workflow", "P1"],
+      ]),
+      m("JP-040", "Phase 4 — Candidate profile and CV upload", "planned", [
+        ["JP-041", "Candidate profile schema and UI", "P1"],
+        ["JP-042", "File MIME, extension, and size validation", "P0"],
+        ["JP-043", "Private storage and signed URLs", "P0"],
+        ["JP-044", "Asynchronous extraction status", "P1"],
+        ["JP-045", "Retention and upload tests", "P1"],
+      ]),
+      m("JP-050", "Phase 5 — CV parsing and evidence", "planned", [
+        ["JP-051", "Candidate data schemas", "P1"],
+        ["JP-052", "Parser contract", "P1"],
+        ["JP-053", "Evidence and confidence records", "P0"],
+        ["JP-054", "Profile review and confirmation UI", "P1"],
+        ["JP-055", "Parsing evaluations", "P1"],
+      ]),
+      m("JP-060", "Phase 6 — AI gateway", "planned", [
+        ["JP-061", "Provider-independent AI interfaces", "P0"],
+        ["JP-062", "Prompt and version registry", "P1"],
+        ["JP-063", "Output validation and retries", "P0"],
+        ["JP-064", "Privacy-safe observability", "P0"],
+        ["JP-065", "Rate limits and contract tests", "P1"],
+      ]),
+      m("JP-070", "Phase 7 — Job ingestion", "planned", [
+        ["JP-071", "Manual job creation", "P1"],
+        ["JP-072", "Safe URL ingestion", "P0"],
+        ["JP-073", "Job parser", "P1"],
+        ["JP-074", "Requirement review UI", "P1"],
+        ["JP-075", "Deduplication and evaluations", "P1"],
+      ]),
+      m("JP-080", "Phase 8 — Matching engine", "planned", [
+        ["JP-081", "Deterministic score model", "P0"],
+        ["JP-082", "Hard blocker rules", "P0"],
+        ["JP-083", "Evidence mapping", "P0"],
+        ["JP-084", "Explanation adapter", "P1"],
+        ["JP-085", "Rule fixtures and tests", "P0"],
+      ]),
+      m("JP-090", "Phase 9 — Application tracker", "planned", [
+        ["JP-091", "Application and status model", "P1"],
+        ["JP-092", "List and Kanban views", "P1"],
+        ["JP-093", "Activity history and contacts", "P1"],
+        ["JP-094", "Reminders", "P1"],
+        ["JP-095", "Metrics and tests", "P2"],
+      ]),
+      m("JP-100", "Phase 10 — Tailored CVs", "planned", [
+        ["JP-101", "Draft schema", "P1"],
+        ["JP-102", "Unsupported-claim guard", "P0"],
+        ["JP-103", "Comparison and editor", "P1"],
+        ["JP-104", "Versions and approval", "P1"],
+        ["JP-105", "PDF export and factuality tests", "P1"],
+      ]),
+      m("JP-110", "Phase 11 — Cover letters", "planned", [
+        ["JP-111", "Letter input schema", "P1"],
+        ["JP-112", "Generation adapter", "P1"],
+        ["JP-113", "German layout and editor", "P1"],
+        ["JP-114", "Versions and approval", "P1"],
+        ["JP-115", "PDF and quality tests", "P1"],
+      ]),
+      m("JP-120", "Phase 12 — GDPR and deletion", "planned", [
+        ["JP-121", "Privacy settings UI", "P1"],
+        ["JP-122", "Personal data export", "P0"],
+        ["JP-123", "Deletion and anonymization", "P0"],
+        ["JP-124", "Retention policy", "P0"],
+        ["JP-125", "GDPR workflow tests", "P0"],
+      ]),
+      m("JP-130", "Phase 13 — Administration and operations", "planned", [
+        ["JP-131", "Admin authorization", "P0"],
+        ["JP-132", "Operational dashboards", "P1"],
+        ["JP-133", "Plan limits and billing readiness", "P1"],
+        ["JP-134", "Alerts and error reporting", "P0"],
+        ["JP-135", "Incident process", "P1"],
+      ]),
+      m("JP-140", "Phase 14 — Evaluation and quality", "planned", [
+        ["JP-141", "Evaluation datasets", "P1"],
+        ["JP-142", "Extraction metrics", "P1"],
+        ["JP-143", "Factuality metrics", "P0"],
+        ["JP-144", "Prompt comparisons", "P1"],
+        ["JP-145", "Regression gates", "P0"],
+      ]),
+      m("JP-150", "Phase 15 — Discovery integrations", "planned", [
+        ["JP-151", "ATS connector contracts", "P1"],
+        ["JP-152", "Scheduled ingestion", "P1"],
+        ["JP-153", "Deduplication", "P1"],
+        ["JP-154", "Recommendations and notifications", "P1"],
+        ["JP-155", "Extension feasibility", "P2"],
+      ]),
+      m("JP-160", "Phase 16 — Launch readiness", "planned", [
+        ["JP-161", "End-to-end test suite", "P0"],
+        ["JP-162", "Accessibility and security review", "P0"],
+        ["JP-163", "Load and restore testing", "P0"],
+        ["JP-164", "Monitoring and support readiness", "P0"],
+        ["JP-165", "Limited-beta launch review", "P0"],
+      ]),
+    ];
+    let selectedStatus = "all",
+      selectedPriority = "all";
+    const root = document.getElementById("milestones");
+    const badge = (label, className) =>
+      `<span class="badge ${className}">${label}</span>`;
+    function render() {
+      const visible = data
+        .map((phase) => ({
+          ...phase,
+          items: phase.items.filter(
+            (item) =>
+              (selectedStatus === "all" || item.status === selectedStatus) &&
+              (selectedPriority === "all" ||
+                item.priority === selectedPriority),
+          ),
+        }))
+        .filter((phase) => phase.items.length);
+      root.innerHTML = visible.length
+        ? visible
+            .map(
+              (phase) =>
+                `<section class="milestone ${phase.status}"><h2>${phase.id} · ${phase.title}${badge(phase.status, phase.status)}</h2><ul class="subtasks">${phase.items.map((item) => `<li class="subtask"><strong>${item.id}</strong> — ${item.title}${badge(item.status, item.status)}${badge(item.priority, "priority")}</li>`).join("")}</ul></section>`,
+            )
+            .join("")
+        : '<p class="empty">No sub-tickets match these filters.</p>';
+      document.getElementById("summary").textContent =
+        `Showing ${visible.reduce((n, p) => n + p.items.length, 0)} sub-tickets. Current active milestones: JP-020 and JP-030.`;
+    }
+    document.querySelectorAll("button[data-status]").forEach((button) =>
+      button.addEventListener("click", () => {
+        selectedStatus = button.dataset.status;
+        document
+          .querySelectorAll("button[data-status]")
+          .forEach((x) => x.setAttribute("aria-pressed", String(x === button)));
+        render();
+      }),
+    );
+    document.querySelectorAll("button[data-priority]").forEach((button) =>
+      button.addEventListener("click", () => {
+        selectedPriority = button.dataset.priority;
+        document
+          .querySelectorAll("button[data-priority]")
+          .forEach((x) => x.setAttribute("aria-pressed", String(x === button)));
+        render();
+      }),
+    );
+    render();
+  })();
+</script>

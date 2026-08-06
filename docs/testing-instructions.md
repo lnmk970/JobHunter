@@ -37,7 +37,7 @@ If this fails with `ERR_PNPM_FETCH_403`, follow `docs/environment-troubleshootin
 ## 3. Format check
 
 ```bash
-pnpm format --check
+pnpm format:check
 ```
 
 Expected result:
@@ -144,7 +144,7 @@ Run this before requesting review:
 
 ```bash
 pnpm install
-pnpm format --check
+pnpm format:check
 pnpm lint
 pnpm typecheck
 pnpm test

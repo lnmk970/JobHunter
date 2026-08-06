@@ -218,7 +218,7 @@ After registry and GitHub authentication are fixed, run the following sequence f
 
 ```bash
 pnpm install
-pnpm format --check
+pnpm format:check
 pnpm lint
 pnpm typecheck
 pnpm test
