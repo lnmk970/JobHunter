@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { bootstrapIndividualAccount, canAccessOrganization } from "./index";
+import {
+  bootstrapIndividualAccount,
+  canAccessOrganization,
+  evaluateRouteAccess,
+  getSignInRedirect,
+  normalizeReturnTo,
+} from "./index";
 
 const session = {
   user: {
@@ -89,5 +95,41 @@ describe("account bootstrap", () => {
         acceptedAiProcessing: false,
       } as never),
     ).toThrow();
+  });
+});
+
+describe("route access", () => {
+  it("allows public routes without a session", () => {
+    expect(evaluateRouteAccess("/", null)).toEqual({ allowed: true });
+  });
+
+  it("redirects protected routes to sign in with a safe return path", () => {
+    expect(evaluateRouteAccess("/dashboard", null)).toEqual({
+      allowed: false,
+      redirectTo: "/sign-in?returnTo=%2Fdashboard",
+      reason: "missing_session",
+    });
+  });
+
+  it("redirects signed-in users away from sign-in and registration pages", () => {
+    expect(evaluateRouteAccess("/sign-in", session)).toEqual({
+      allowed: false,
+      redirectTo: "/dashboard",
+      reason: "already_authenticated",
+    });
+  });
+
+  it("normalizes unsafe return paths", () => {
+    expect(normalizeReturnTo("https://example.com/phishing")).toBe(
+      "/dashboard",
+    );
+    expect(normalizeReturnTo("//example.com/phishing")).toBe("/dashboard");
+    expect(normalizeReturnTo("/register")).toBe("/dashboard");
+  });
+
+  it("creates a sign-in redirect for protected pages", () => {
+    expect(getSignInRedirect("/applications/123")).toBe(
+      "/sign-in?returnTo=%2Fapplications%2F123",
+    );
   });
 });

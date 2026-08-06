@@ -18,6 +18,8 @@ This repository currently contains the foundation for the product:
 
 - [Final product plan](docs/final-product-plan.md)
 - [Environment troubleshooting](docs/environment-troubleshooting.md)
+- [Testing instructions](docs/testing-instructions.md)
+- [Phase progress](docs/phase-progress.md)
 
 ## Commands
 

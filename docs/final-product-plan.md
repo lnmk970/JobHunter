@@ -89,11 +89,12 @@ Allow users to register, sign in, and operate inside a secure personal workspace
 6. Create a default individual organization for every new user.
 7. Add organization membership records with the user as owner.
 8. Enforce server-side authorization from the authenticated session.
-9. Add route protection for authenticated app pages.
-10. Add admin role separation without exposing admin-only controls to normal users.
-11. Write authorization unit and integration tests.
-12. Add audit logs for registration, sign-in, organization creation, and membership changes.
-13. Add privacy-policy acceptance and AI-processing consent records.
+9. Keep protected route behavior documented in [ADR 0003](./decisions/0003-session-routing.md).
+10. Add route protection for authenticated app pages.
+11. Add admin role separation without exposing admin-only controls to normal users.
+12. Write authorization unit and integration tests.
+13. Add audit logs for registration, sign-in, organization creation, and membership changes.
+14. Add privacy-policy acceptance and AI-processing consent records.
 
 ### Exit criteria
 
@@ -116,9 +117,10 @@ Create a durable PostgreSQL schema with privacy-first access controls.
 5. Add soft-delete columns where GDPR workflows require review before deletion.
 6. Add indexes for user-scoped and organization-scoped queries.
 7. Enable PostgreSQL row-level security policies for user-owned data.
-8. Add migration tests or schema validation checks.
-9. Document migration, backup, restore, and local database workflows.
-10. Add seed data for development without real personal data.
+8. Keep the auth foundation schema documented in [ADR 0004](./decisions/0004-auth-foundation-schema.md).
+9. Add migration tests or schema validation checks.
+10. Document migration, backup, restore, and local database workflows.
+11. Add seed data for development without real personal data.
 
 ### Exit criteria
 

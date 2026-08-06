@@ -2,6 +2,7 @@ export const milestoneOneTables = [
   "users",
   "organizations",
   "organization_members",
+  "consent_records",
   "audit_logs",
 ] as const;
 
@@ -30,8 +31,15 @@ export const databaseEntities: DatabaseEntity[] = [
     ownerScoped: true,
   },
   {
+    table: "consent_records",
+    purpose: "Auditable privacy-policy and AI-processing consent history",
+    ownerScoped: true,
+  },
+  {
     table: "audit_logs",
     purpose: "Security and privacy-relevant event history",
     ownerScoped: true,
   },
 ];
+
+export const migrationFiles = ["migrations/0001_auth_foundation.sql"] as const;
