@@ -50,3 +50,4 @@ export type Organization = z.infer<typeof OrganizationSchema>;
 export type OrganizationMember = z.infer<typeof OrganizationMemberSchema>;
 export type ConsentRecord = z.infer<typeof ConsentRecordSchema>;
 export type RegistrationInput = z.infer<typeof RegistrationInputSchema>;
+export type RegistrationInputPayload = z.input<typeof RegistrationInputSchema>;

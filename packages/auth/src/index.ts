@@ -2,7 +2,7 @@ import type {
   ConsentRecord,
   Organization,
   OrganizationMember,
-  RegistrationInput,
+  RegistrationInputPayload,
   User,
 } from "@jobpilot/shared-types";
 import { RegistrationInputSchema } from "@jobpilot/shared-types";
@@ -64,7 +64,7 @@ export function requireOrganizationAccess(
 }
 
 export function bootstrapIndividualAccount(
-  input: RegistrationInput,
+  input: RegistrationInputPayload,
   options: { ids?: IdGenerator; clock?: Clock } = {},
 ): AccountBootstrapResult {
   const parsed = RegistrationInputSchema.parse(input);
