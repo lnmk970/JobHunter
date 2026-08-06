@@ -76,3 +76,20 @@ This file is the canonical source of truth for project delivery. Update it befor
 - Prerequisites: @typescript-eslint/parser and @typescript-eslint/eslint-plugin are root development dependencies.
 - Verification: pending full format, lint, typecheck, test, and build run.
 - Handover: resolve any check failures before closing JP-OPS-001.
+
+### 2026-08-06 — JP-OPS-001 — verification baseline repair
+
+- Status: Blocked
+- Scope: repository-wide formatting, merge-conflict artifact repair, package-manager verification.
+- Why: repository checks were blocked by nested unresolved merge-conflict artifacts and then by a non-responsive local Node runtime.
+- Root cause: repeated conflict markers had corrupted configuration/source files; after repair, `node -e "console.log('node-ok')"` itself timed out, blocking every Node-based verification command.
+- Plan/fix: restore a responsive local Node 20 runtime, then rerun format, lint, typecheck, test, and build before closing this ticket.
+- Prerequisites: Node 20 must execute a one-line script successfully; pnpm 10.28.1 remains required.
+- Verification: `pnpm format:check` passed after formatting. Lint/typecheck/test/build are blocked by the Node runtime timeout.
+- Handover: do not close JP-OPS-001 until all five checks pass.
+
+### Ticket mapping — current branch
+
+- `JP-031` — Drizzle database foundation: completed by commits `047d065` and `55f777e` (runtime/tooling dependencies, schema/client scaffolding, and migration configuration).
+- `JP-032` — environment and local database setup: partially completed by `55f777e` (`.env.example` and `docs/database-local-development.md`). It remains open until a real local Supabase/PostgreSQL instance is configured and documented with verification results.
+- `JP-033`, `JP-034`, `JP-021`, `JP-022`, `JP-023`, `JP-024`, and `JP-025`: not started; remain planned.

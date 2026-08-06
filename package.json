@@ -7,9 +7,9 @@
     "dev": "turbo run dev",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "lint": "turbo run lint",
-    "test": "turbo run test",
-    "typecheck": "turbo run typecheck"
+    "lint": "turbo run lint --concurrency=1",
+    "test": "turbo run test --concurrency=1",
+    "typecheck": "turbo run typecheck --concurrency=1"
   },
   "devDependencies": {
     "@types/node": "^20.14.10",
